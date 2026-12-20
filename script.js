@@ -258,7 +258,7 @@ async function start3D() {
   let api;
   try {
     document.documentElement.classList.add('has3d');
-    const mod = await import('./assets/js/scene.min.js?v=1');
+    const mod = await import('./assets/js/scene.min.js?v=2');
     api = mod.createScene({ canvas, photos: PROGRAM_PHOTOS });
   } catch (err) {
     document.documentElement.classList.remove('has3d');

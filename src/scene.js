@@ -218,7 +218,7 @@ export function createScene({ canvas, photos, onFrame }) {
   const BUB = small ? 70 : 150;
   const bubbleMat = new THREE.MeshPhysicalMaterial({
     color: '#ffffff', transparent: true, opacity: 0.3, roughness: 0.02, metalness: 0,
-    iridescence: 1, iridescenceIOR: 1.35, iridescenceThicknessRange: [180, 720],
+    iridescence: 1, iridescenceIOR: 1.35, iridescenceThicknessMinimum: 180, iridescenceThicknessMaximum: 720,
     envMapIntensity: 2.4, depthWrite: false,
   });
   const bubbles = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 24, 16), bubbleMat, BUB);
@@ -240,7 +240,7 @@ export function createScene({ canvas, photos, onFrame }) {
   // the big program bubble with its photograph
   const shellMat = new THREE.MeshPhysicalMaterial({
     color: '#ffffff', roughness: 0, metalness: 0, transmission: 1, thickness: 0.02, ior: 1.1,
-    iridescence: 1, iridescenceIOR: 1.33, iridescenceThicknessRange: [240, 820],
+    iridescence: 1, iridescenceIOR: 1.33, iridescenceThicknessMinimum: 240, iridescenceThicknessMaximum: 820,
     specularIntensity: 1, envMapIntensity: 1.8, transparent: true,
   });
   const shell = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 48), shellMat);
