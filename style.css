@@ -66,7 +66,7 @@ a { color: inherit; }
 .top-book { font-weight: 500; text-decoration: none; padding: 12px 4px; border-bottom: 2px solid var(--cocoa); }
 
 /* paw-print trail nav */
-.trail { position: fixed; z-index: 30; left: 18px; top: 50%; transform: translateY(-50%); }
+.trail { position: fixed; z-index: 30; left: 14px; top: 50%; transform: translateY(-50%); background: var(--raised); border: 1px solid var(--line); border-radius: 999px; padding: 8px 4px; }
 .trail ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
 .trail li:nth-child(odd) { transform: translateX(-6px) rotate(-14deg); }
 .trail li:nth-child(even) { transform: translateX(8px) rotate(12deg); }
@@ -180,11 +180,11 @@ html.has3d .cycle:last-child .card { top: 6svh; }
 .shop-head p:not(.note) { max-width: 60ch; color: var(--ink-2); }
 .shelf-scene { perspective: 1400px; margin: clamp(30px, 6vh, 64px) auto 0; width: min(1080px, 100% - 2 * var(--edge)); padding-left: var(--trail); --p: 1; }
 .shelf {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; transform-style: preserve-3d;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 30px; transform-style: preserve-3d;
   transform: rotateY(calc((1 - var(--p)) * -22deg)) rotateX(calc((1 - var(--p)) * 9deg)) translateZ(calc((1 - var(--p)) * -60px));
   transition: transform .1s linear;
 }
-.board { position: relative; display: grid; gap: 14px; align-content: end; padding: 0 12px 24px; transform-style: preserve-3d; }
+.board { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: end; padding: 0 12px 24px; transform-style: preserve-3d; }
 .board::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 18px; border-radius: 4px; background: var(--cocoa); transform: translateZ(26px) rotateX(-10deg); transform-origin: bottom; box-shadow: 0 18px 30px -12px rgba(43, 24, 16, 0.55); }
 .item { position: relative; background: #fff; border-radius: var(--r-card); padding: 12px; transform: translateZ(calc(var(--p) * 30px)); box-shadow: 0 16px 30px -20px rgba(43, 24, 16, 0.55); transition: transform .3s var(--ease); }
 .item:hover { transform: translateZ(calc(var(--p) * 30px)) translateY(-2px); }
@@ -193,14 +193,13 @@ html.has3d .cycle:last-child .card { top: 6svh; }
 .item p { color: var(--muted); font-size: 0.875rem; margin-top: 4px; }
 .add { margin-top: 10px; min-height: 44px; width: 100%; border-radius: 999px; border: 2px solid var(--cocoa); background: transparent; color: var(--ink); font: 500 0.9375rem/1 var(--body); cursor: pointer; }
 .add[aria-pressed="true"] { background: var(--cocoa); color: var(--on-cocoa); }
-.board-sign { align-content: center; }
+.board-sign { grid-column: 1 / -1; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 28px; align-items: center; }
 .sign { margin: 0; border-radius: var(--r-card); overflow: hidden; transform: translateZ(calc(var(--p) * 16px)); }
 .sign img { width: 100%; aspect-ratio: 800 / 520; object-fit: cover; }
 .sign-text { font-size: 0.9375rem; color: var(--ink-2); }
 @media (max-width: 760px) {
   .shelf { grid-template-columns: 1fr; }
-  .board { grid-template-columns: 1fr 1fr; }
-  .board-sign { grid-template-columns: 1fr; }
+  .board-sign { grid-template-columns: 1fr; gap: 14px; }
 }
 
 /* fresh out: bubble wall */
