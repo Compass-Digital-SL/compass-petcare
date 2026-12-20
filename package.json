@@ -1,0 +1,9 @@
+{
+  "name": "compass-petcare",
+  "private": true,
+  "description": "SUDSWORTH, a Compass Digital concept landing page for a pet grooming studio and pet shop",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}
